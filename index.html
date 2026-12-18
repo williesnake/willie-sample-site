@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>測試測試</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      margin: 0;
+      padding: 24px;
+      background: #f1ede5;
+      color: #28231c;
+      font-family: system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 420px);
+      padding: clamp(24px, 7vw, 48px);
+      background: #fffdf9;
+      border: 1px solid #dcd4c7;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    h1 { margin: 0 0 24px; font-size: clamp(24px, 6vw, 32px); }
+
+    .lamp {
+      width: 76px;
+      height: 76px;
+      margin: auto;
+      background: #ddd6cb;
+      border: 1px solid #b7ab99;
+      border-radius: 50%;
+    }
+
+    .lamp.is-on {
+      background: #ffce61;
+      border-color: #ce8a16;
+      box-shadow: 0 0 32px #ffc85799;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: #423222;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #996012;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>測試測試</h1>
+    <div id="lamp" class="lamp" aria-hidden="true"></div>
+    <p id="lamp-status" role="status">燈是關著的</p>
+    <button id="lamp-toggle" type="button" aria-pressed="false">切換燈光</button>
+  </main>
+
+  <script>
+    const lamp = document.querySelector("#lamp");
+    const status = document.querySelector("#lamp-status");
+    const button = document.querySelector("#lamp-toggle");
+    let isOn = false;
+
+    button.addEventListener("click", () => {
+      isOn = !isOn;
+      lamp.classList.toggle("is-on", isOn);
+      status.textContent = isOn ? "燈亮了" : "燈是關著的";
+      button.setAttribute("aria-pressed", String(isOn));
+    });
+  </script>
+</body>
+</html>
